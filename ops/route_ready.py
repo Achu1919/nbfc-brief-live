@@ -81,17 +81,17 @@ def main():
         print("FAIL: could not read this machine's own address. Do not fetch.")
         return 1
 
-    online, offers_exit, address = peer()
-    if online is None:
-        print(f"FAIL: {PEER_HOST} is not in the tailnet. Do not fetch.")
-        return 1
-    if online and not offers_exit:
-        print(f"FAIL: {PEER_HOST} is online but is not offering an exit.")
-        print("      Turn the exit-node toggle on in the Tailscale app on the phone.")
-        return 1
-
     applied = False
     for attempt in range(1, POLLS + 1):
+        online, offers_exit, address = peer()
+        if online is None:
+            print(f"  poll {attempt:02d}: {PEER_HOST} not in the tailnet yet")
+            time.sleep(SLEEP)
+            continue
+        if online and not offers_exit:
+            print(f"FAIL: {PEER_HOST} is online but is not offering an exit.")
+            print("      Turn the exit-node toggle on in the Tailscale app on the phone.")
+            return 1
         if online and offers_exit and address and not applied:
             result = ts("set", f"--exit-node={address}")
             applied = result.returncode == 0
