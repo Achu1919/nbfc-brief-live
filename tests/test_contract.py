@@ -108,7 +108,7 @@ def check_day(d, where):
 
 j = json.loads((D / "latest.json").read_text(encoding="utf-8"))
 if j.get("schema") != "nbfc-brief" or j.get("schema_version") != 1: err("latest.json: schema/schema_version")
-if not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$", str(j.get("generated", ""))): err("latest.json: generated")
+if not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z?$", str(j.get("generated", ""))): err("latest.json: generated")
 if not j.get("today") or j["today"].get("id") != j.get("latest"): err("latest.json: today/latest mismatch")
 else: check_day(j["today"], "latest.json today")
 ids = [x["id"] for x in j.get("days", [])]
