@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import keynumbers
@@ -239,7 +239,15 @@ def build() -> dict:
                 "key_numbers": day_key_numbers(day_dir, day),
             }
         )
-    return {"generated": datetime.now().isoformat(timespec="seconds"), "days": days}
+    return {"generated": utc_stamp(), "days": days}
+
+
+def utc_stamp(now=None):
+    """Build time in UTC with a Z suffix. Naive clocks are rejected."""
+    moment = now if now is not None else datetime.now(timezone.utc)
+    if moment.tzinfo is None:
+        raise ValueError("utc_stamp requires a timezone-aware datetime")
+    return moment.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 if __name__ == "__main__":

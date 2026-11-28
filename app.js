@@ -376,7 +376,9 @@ var toastT;function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.cl
 var S={day:null,view:'today',key:null};
 /* hero header: optional eyebrow, big title, status line. On scroll the title
    fades under the floating top pill, which then shows the compact title (see "top pill" below). */
-function builtIST(){var g=String(M.generated||'').match(/T(\d{2}:\d{2})/);return g?g[1]:'';}
+function zoned(raw){return /(?:Z|[+\-]\d{2}:\d{2})$/i.test(String(raw||''));}
+function builtIST(){var raw=String(M.generated||'');if(!zoned(raw))return '';var d=new Date(raw);if(isNaN(d))return '';
+  return d.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false});}
 function status(day){var p=[];if(live(day)&&builtIST())p.push('Updated '+builtIST()+' IST');p.push(filedN(day)+'/'+dueN(day)+' desks');return p.join(' \u00b7 ');}
 function header(day,title,o){o=o||{};
   return '<div class="hd'+(o.tools?' tools':'')+'" data-st="h">'+(o.eyebrow?'<p class="greet">'+esc(o.eyebrow)+'</p>':'')+(o.tools||'')+'<h1>'+esc(title)+'</h1>'+(o.sub?'<p class="hsub">'+o.sub+'</p>':'')+'</div>';}
@@ -695,10 +697,10 @@ function initArchive(root){
   cal.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
   cal.addEventListener('touchend',function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
     if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.4)calGo(dx<0?1:-1);},{passive:true});}
-function foot(){var g=M.generated?new Date(M.generated):null;
+function foot(){var raw=String(M.generated||''),g=zoned(raw)?new Date(raw):null;
   return '<footer class="foot"><p class="disc">Independent summary of public information; not an official view of Muthoot Fincorp Ltd.</p>'+
     'Every figure links to the source its report used; anything a report did not state is shown as missing. Muthoot Finance appears only as a listed peer, never as Muthoot Fincorp. \u201cPossible impact\u201d notes are neutral context, not investment or financial advice.'+
-    (g&&!isNaN(g)?'<br>Data built '+g.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' IST':'')+' · source: '+esc(M.source||'')+(navigator.onLine===false?' · offline copy':'')+'</footer>';}
+    (g&&!isNaN(g)?'<br>Data built '+g.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})+' IST':'')+' · source: '+esc(M.source||'')+(navigator.onLine===false?' · offline copy':'')+'</footer>';}
 
 /* ---------------- gold card (optional day.gold; hidden when absent) ----------------
    IBJA benchmark (₹/g, AM or PM session), spot ($/oz and ₹/10 g) and AGLOC's maximum loan per gram at 85/80/75% LTV
