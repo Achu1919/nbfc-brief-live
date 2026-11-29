@@ -714,6 +714,7 @@ def is_status_card(c, ov):
     return bool(_STATUS_TITLE.search(c.get("title") or ""))
 OPEN_DAYS, DORMANT_DAYS = 7, 21
 CONTINUING_MAX = 8
+CONTINUING_NEAR_DAYS = 3  # a thread stays on the day's row when its next step is this close
 CIRCULAR_DEADLINE_DAYS, CIRCULAR_CHANGE_DAYS, DEADLINE_NEAR_DAYS = 30, 7, 14
 STORY_MAP = "story_map.json"
 STORIES_FILE = "stories.json"
@@ -1243,8 +1244,32 @@ def thread_obj(t, asof, continued_by, deadlines=None):
     return o
 
 
+def _instrument_key(t):
+    """One RBI or SEBI instrument is one reference number. Blank when the thread is not that kind of item."""
+    ref = (t.reg or {}).get("ref_no")
+    return re.sub(r"[^a-z0-9]", "", (ref or "").lower()) or None
+
+
+def _from_list(t, asof):
+    """True when this thread's latest update is a circular-list or deadline row, not a story heading."""
+    cards = [c for e, c in t.updates if e <= asof]
+    return bool(cards and _LIST_SECTION.search(cards[-1].get("section") or ""))
+
+
+def _soonest_next(members, asof):
+    nxts = []
+    for m in members:
+        n = m["row"].get("next") or {}
+        if n.get("date") and n["date"] >= asof:
+            nxts.append(n)
+    return sorted(nxts, key=lambda n: n["date"])[0] if nxts else None
+
+
 def continuing_at(threads, asof, continued_by, deadlines=None):
-    rows = []
+    """The day's strip: a thread that was updated on `asof`, or whose next dated step is within
+    CONTINUING_NEAR_DAYS of `asof`. The same reference number is one slot. Anything else stays
+    on the Threads page."""
+    pending = []
     for t in threads.values():
         if t.id in EVERGREEN or not any(e <= asof for e, c in t.updates):
             continue
@@ -1252,26 +1277,16 @@ def continuing_at(threads, asof, continued_by, deadlines=None):
         if status != "open":
             continue
         ups = thread_updates(t, asof)
-        eds = len({e for e, c in t.cards if e <= asof})
-        today_cards = [c for e, c in t.cards if e == asof]
-        if today_cards and all(c.get("dup_of") for c in today_cards) and not any(e == asof for e, c in t.updates):
-            pass
-        future_next = bool(nxt and nxt.get("date") and nxt["date"] >= asof)
         if t.reg:
             hist = [h for h in t.lc_history if h["date"] <= asof]
-            changed = bool(len(hist) > 1 and _days(asof, hist[-1]["date"]) <= CIRCULAR_CHANGE_DAYS)
             cands = [c for e, c in t.cards if c.get("reg") and e <= asof]
             if not cands:  # a thread's older cards can predate its first reg-bearing card
                 continue
             last = cands[-1]
-            dl = last["reg"].get("deadline")
-            dl_now, near = _deadline_at(last["reg"].get("comments_due"), last["reg"].get("effective") or t.reg.get("effective"),
-                                        hist[-1]["lifecycle"] if hist else last["reg"].get("lifecycle"), asof)
-            soon = bool(dl_now and _days(dl_now["date"], asof) <= CIRCULAR_DEADLINE_DAYS)
-            if not (soon or changed):
-                continue
-        elif not (len(ups) >= 2 or eds >= 2 or future_next):
-            continue
+            _dl_now, near = _deadline_at(last["reg"].get("comments_due"), last["reg"].get("effective") or t.reg.get("effective"),
+                                         hist[-1]["lifecycle"] if hist else last["reg"].get("lifecycle"), asof)
+        else:
+            hist, last, near = [], None, False
         title, cat, comp, top, regs = thread_meta(t)
         lu = ups[-1]
         lc_card = next(c for e, c in t.cards if c["id"] == lu["card_id"])
@@ -1282,18 +1297,47 @@ def continuing_at(threads, asof, continued_by, deadlines=None):
                   "lifecycle_change": None}
         hist_lc = [h for h in t.lc_history if h["date"] <= asof]
         if lu.get("kind") == "status" and lu.get("lifecycle") and hist_lc:
-            hist = hist_lc
-            latest["lifecycle_change"] = {"from": hist[-2]["lifecycle"] if len(hist) > 1 else None,
-                                          "to": hist[-1]["lifecycle"], "date": hist[-1]["date"]}
+            latest["lifecycle_change"] = {"from": hist_lc[-2]["lifecycle"] if len(hist_lc) > 1 else None,
+                                          "to": hist_lc[-1]["lifecycle"], "date": hist_lc[-1]["date"]}
         row = {"story_id": t.id, "title": title, "category": cat, "companies": comp, "status": status,
                "opened": t.cards[0][0], "last_update": lu["date"], "update_count": len(ups), "latest": latest,
                "recent": [{k: u[k] for k in ("date", "card_id", "report", "title")} for u in ups[-4:-1]][::-1],
                "next": nxt}
-        if t.reg:
+        if t.reg and last is not None:
             row["reg"] = {"regulator": t.reg.get("regulator"), "lifecycle": hist[-1]["lifecycle"] if hist else None,
                           "comments_due": last["reg"].get("comments_due"),
                           "effective": last["reg"].get("effective") or t.reg.get("effective"), "deadline_near": near}
-        rows.append((lu["date"], len(t.cards), row))
+        updated = any(u.get("date") == asof for u in ups)
+        next_near = bool(nxt and nxt.get("date") and 0 <= _days(nxt["date"], asof) <= CONTINUING_NEAR_DAYS)
+        pending.append({"t": t, "row": row, "updated": updated, "near": next_near,
+                        "sort": (lu["date"], len(t.cards), t.id)})
+    groups, by_ref = [], {}
+    for item in pending:
+        key = _instrument_key(item["t"])
+        if not key:
+            groups.append([item])
+            continue
+        bucket = by_ref.get(key)
+        if bucket is None:
+            bucket = []
+            by_ref[key] = bucket
+            groups.append(bucket)
+        bucket.append(item)
+    rows = []
+    for members in groups:
+        if not any(m["updated"] or m["near"] for m in members):
+            continue  # no update that edition, and no next step within 3 days
+        rep = sorted(members, key=lambda m: (
+            1 if _from_list(m["t"], asof) else 0,
+            0 if (getattr(m["t"], "meta", None) or {}).get("title") else 1,
+            0 if m["near"] else 1,
+            -m["sort"][1], m["t"].id))[0]
+        row = rep["row"]
+        soon = _soonest_next(members, asof)
+        rep_date = (row.get("next") or {}).get("date")
+        if soon and (not rep_date or _days(rep_date, asof) > CONTINUING_NEAR_DAYS):
+            row = dict(row, next=soon)
+        rows.append((rep["sort"][0], rep["sort"][1], row))
     rows.sort(key=lambda r: (r[0], r[1], r[2]["story_id"]), reverse=True)
     return [r[2] for r in rows[:CONTINUING_MAX]]
 

@@ -259,7 +259,8 @@ TAG_LABELS = {
 }
 _URL = re.compile(r"\(\s*https?://[^)\s]*\s*\)|<https?://[^>\s]*>|https?://\S+")
 _IMPACT = re.compile(r"why it matters|possible impact on", re.I)
-_SKIP_SECTIONS = re.compile(r"key numbers|source links|\bsources\b", re.I)
+_SKIP_SECTIONS = re.compile(r"key numbers|source links|\bsources\b|what was checked|bottom line", re.I)
+_SOURCES_LINE = re.compile(r"^\W*sources\s*:", re.I)
 _NO_NEWS = re.compile(r"^(?:no significant developments|no new\b|nothing (?:new|has been)|more detail on)", re.I)
 _SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -421,21 +422,26 @@ def _units(report_key: str, text: str) -> list:
                 if cur:
                     cur["lines"].append(s)
                 continue
-            # rows mode: bullets, paragraphs and table rows, one unit each;
-            # quote and sub-bullet lines belong to the unit above
+            # rows mode: a card is a real heading or list item. A table row, a Sources line,
+            # and a bare paragraph are not cards (a "What was checked" or "Bottom line" section
+            # is skipped above). Quote and sub-bullet lines still belong to the unit above.
             if re.match(r"^\W*(?:primary\s+)?sources\s+checked", s, re.I):
                 skip, cur = True, None  # a checklist of sources, not stories
                 continue
             if skip:
                 continue
-            new_item = bool(re.match(r"^(?:[-*]|\d+[.)]|\|)\s?", s))
+            if s.startswith("|"):
+                continue  # a markdown table row is not a story heading
+            if _SOURCES_LINE.match(s):
+                if cur:
+                    cur["lines"].append(s)  # the story's own sources, not a second card
+                continue
+            new_item = bool(re.match(r"^(?:[-*]|\d+[.)])\s?", s))
             row_kind = "item" if (not_circ and kind == "circular") else kind
             if cur and (s.startswith(">") or re.match(r"^\s{2,}[-*]\s", l) or (not gap and not new_item)
                         or not _plain(_BRACKET_TAGS.sub("", s.replace("*", "")))):
                 cur["lines"].append(s)
-            elif s.startswith("|") and re.match(r"^\|\s*(?:item|status|what|issuer|date|company|event)\b", s, re.I):
-                pass  # table header row
-            else:
+            elif new_item:
                 start(row_kind, head, _title_of(s), s)
             gap = False
     out = []
