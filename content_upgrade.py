@@ -997,6 +997,10 @@ def stories_export(X, days, data_dir, private, problems, deadlines=None, latest_
                     c["prev_card"] = t.updates[-1][1]["id"]
                 if c is not prim:
                     c["prev_card"] = prim.get("prev_card")
+        for c in d.get("cards") or []:
+            # a story id with no sequence is not a thread; leaving it fails the data check
+            if c.get("story_id") and not isinstance(c.get("thread_seq"), int):
+                c.pop("story_id", None)
     # --- regulation lifecycle per card (as at its edition) + thread history
     imm = re.compile(r"with immediate effect", re.I)
     for t in threads.values():
@@ -1408,8 +1412,8 @@ def _enrich_circulars(X, lcs, cards_by_id, threads, newest):
     for c in lcs or []:
         r = c.get("reg") or {}
         day = cards_by_id.get(c.get("id"))
-        sid = (day or {}).get("story_id") or (reg_story_id(r) if r else None)
-        if not sid:
+        sid = (day or {}).get("story_id") if isinstance((day or {}).get("thread_seq"), int) else None
+        if not sid or sid not in (threads or {}):
             continue
         c["story_id"] = sid
         if day:
