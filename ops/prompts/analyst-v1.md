@@ -25,5 +25,7 @@ Write the files you are given and nothing else. Do not fetch through Tailscale. 
 - Provisional figures say provisional. A futures bar is not a settlement.
 - The gold section is a table. Key numbers use `Gold (₹/10g)`.
 - The gold as-of cell has a time and a timezone.
-- "What was checked" is one paragraph, with `Sources:` on the next line.
+- Do not write a "What was checked" section. The public page is the news and the market only.
+- Never mention the phone link, a fetch time, an HTTP status, a file size, a byte count, or whether a page was reached.
+- If Muthoot Fincorp's investor page has no new item, the public line is only "No new update." Do not describe a comparison, a file list, or a check.
 - No predictions, no investment advice, no solicitation.
