@@ -1,10 +1,10 @@
 # 📊 NBFC Daily Watch — Wednesday, December 2, 2026
 
-**Nifty down 0.98% of Monday's close; AGLOC and the investor page unread**
+**Nifty down 0.98% of Monday's close; 2 December ceiling at ₹9,753**
 
-Wednesday's edition covers Tuesday 1 December to Wednesday morning. Wednesday's session had not opened at the pack read — the regulator front pages were read directly at 05:55–06:10 IST, and IBJA and the two NSE files were read directly on this host, each carrying its own 01-12-2026 date column — so every price below is Tuesday 1 December's close, stamped with its own session. The phone route failed this morning: the two pages that need it, Muthoot Fincorp's investor page and AGLOC, are marked **not checked** for today, and nothing from yesterday's reads is carried forward as either page's current state.
+Wednesday's edition covers Tuesday 1 December to Wednesday morning. Wednesday's session had not opened at the pack read — the regulator front pages were read directly at 05:55–06:10 IST, and IBJA and the two NSE files were read directly on this host, each carrying its own 01-12-2026 date column — so every price below is Tuesday 1 December's close, stamped with its own session. The two phone pages were read again at 10:44 IST, both HTTP 200: AGLOC's 2 December block is below, and the investor page shows no new dated item against yesterday's saved page.
 
-Three things define this edition, and all three are in the pack. The first is the session: Tuesday gave back a little under one percent of Monday's rally, volatility fell with the tape, and the listed gold financiers were mixed rather than sold. The second is the two unread pages: the loan-to-value ceiling that is normally struck from AGLOC's banner each morning is not known for today, and this desk quotes no figure for it and computes no ratio from it. The third is the regulators: the RBI's press-release listing moved overnight to a ten-item 1 December heading with no NBFC circular among the titles, and SEBI posted one 1 December item, a technology-governance circular for subsidiaries of market infrastructure institutions.
+Three things define this edition. The first is the session: Tuesday gave back a little under one percent of Monday's rally, volatility fell with the tape, and the listed gold financiers were mixed rather than sold. The second is the ceiling: AGLOC's 2 December block is ₹9,753 a gram at 85%, ₹11 above yesterday's row, and no lender ratio is computed from it. The third is the regulators: the RBI's press-release listing moved overnight to a ten-item 1 December heading with no NBFC circular among the titles, and SEBI posted one 1 December item, a technology-governance circular for subsidiaries of market infrastructure institutions.
 
 ## 🔴 URGENT / High Impact
 
@@ -32,35 +32,31 @@ The rise is small, and the arithmetic of the arc says how small: **Tuesday recov
 
 No international figure is in today's pack — no Comex settlement, no MCX quote, no rupee, no Brent — and none is invented; those rows are absent by design, the absence stated rather than papered over.
 
-The 916 print is the one that matters to the lending arithmetic, and yesterday's read showed why, stated as one observation: **the block AGLOC published for 1 December was struck on a reference that equalled IBJA's Monday PM 916 rate ÷ 10 exactly.** What ceiling, if any, was struck from Tuesday's print is not known to this desk — **AGLOC was not reached today, and no figure for it is asserted, carried or guessed.**
+The 916 print is the one that matters to the lending arithmetic. **AGLOC's 2 December block, read at 10:44 IST, uses a jewellery reference of ₹11,474.** Tuesday's IBJA 916 PM print is ₹11,474.8 a gram, so the two are not stated as the same figure. Yesterday's 1 December block did match that day's IBJA 916 print divided by 10.
 
-Possible impact on Muthoot Fincorp: the collateral benchmark behind its loans is Tuesday's PM print until a new one is struck; the ceiling that hangs off it appears in today's rules note only as an absence, and nothing about the company's own book is inferred from either.
+Possible impact on Muthoot Fincorp: the collateral benchmark behind its loans is Tuesday's PM print; the ceiling struck for today is in the next section, and nothing about the company's own book is inferred from either.
 
 Sources: [IBJA, PM rows read 2 Dec](https://ibjarates.com/)
 
-### The phone route failed: AGLOC and the investor page are not checked, and nothing is carried forward
+### AGLOC: the 2 December block is ₹9,753 at 85%, ₹11 above yesterday
 
-The two pages this brief cannot read from this host — Muthoot Fincorp's investor page and AGLOC's ceiling banner — travel through a phone-route exit, and the phone was offline all morning: from the first poll at 05:46 IST to the 07:20 IST cutoff it never offered a working exit. **Neither page was fetched; no snapshot of either exists for today.** Per the run rule, both are marked **not checked, not carried forward**: no statement in this edition rests on either page's current contents.
+AGLOC was read through the phone route at 10:44 IST, HTTP 200. The banner, verbatim: **"Maximum Loan To Value permissible for 2 nd Dec 2026" — 85%: Rs. 9753 / gm; 80%: Rs. 9179 / gm; 75%: Rs. 8606 / gm; on gold jewellery price of Rs 11474 /-.** The historic table's newest row is the same block, dated **02/12/2026 – 02/12/2026**. Against yesterday's one-day row — ₹9,742 / ₹9,169 / ₹8,596 on ₹11,462 — the block is **+₹11 at 85%, +₹10 at 80%, +₹10 at 75%, reference +₹12**, arithmetic on AGLOC's own two rows (0.11%, 0.11%, 0.12% and 0.10%). These are permitted ceilings on the stated ornament price, not any lender's loan-to-value ratio, and no ratio is computed from them.
 
-What that means for the ceiling: AGLOC dates each block on its own historic table, and the newest block this desk has seen — read yesterday at 07:15 IST through the phone exit — was a one-day row for 1 December, so it lapsed with that day. **No ceiling figure for 2 December is known to this desk, none is carried into today's tables, and no lender's loan-to-value ratio is computed or guessed anywhere in this edition.** The bands behind the ceiling — 85%, 80% and 75% — are standing rules, carried unchanged since 1 April 2026 in today's rules report; no rupee figure is attached to them here.
+Possible impact on Muthoot Fincorp: the ceiling the company lends under is **₹9,753 a gram at the 85% band today, ₹11 above yesterday's block.** No company-specific figure is inferred.
 
-The route is now shut, not merely failed. The pack records that the stop script's own two-second check logged port 5040 still open after `tailscale down`, and that a direct re-check once the daemon was stopped — at 07:23 IST — shows **no listener on 5040 and no tailscaled process**. Closed is the confirmed state; no further fetch was attempted after it.
-
-Possible impact on Muthoot Fincorp: the company lends under a ceiling this desk cannot quote today. The bands are known and standing; the published rupee figure for the day is not, and no substitute is fabricated.
-
-Sources: [AGLOC — not reached, 2 Dec](https://www.agloc.org/) · [Muthoot Fincorp investor page — not reached, 2 Dec](https://www.muthootfincorp.com/investors)
+Sources: [AGLOC, banner and historic table, read 2 Dec 10:44 IST through the phone exit](https://www.agloc.org/) · [IBJA](https://ibjarates.com/)
 
 ## 🏢 Muthoot Fincorp in the market
 
-### The investor page: no fresh read today; the newest read this desk holds is yesterday's
+### The investor page, read at 10:44 IST: no new dated item since yesterday
 
-Muthoot Fincorp's investor page was not reached this morning — it is one of the two phone-route pages above. **The last read on record is yesterday's, 07:15 IST through the phone exit**, the read that named the 30 November liquidity-risk disclosure, `Public_Disclosure_on_LCR_30_09_2026_5bc8c79b22.pdf`, whose PDF this host could not open then and whose contents remain unread. Per the run rule, nothing from that read is carried forward as today's page state: **no claim is made about what the page shows this morning, and no filing, new or repeated, is asserted or excluded.**
+Muthoot Fincorp's investor page was read through the phone route at 10:44 IST, HTTP 200, 2,771,933 bytes. Set against yesterday's saved page (2,771,629 bytes), the dated items and file names match: no new published date and no new file name. The newest dated compliance item is still the 30 November disclosure, "Public Disclosure on Liquidity Risk As On September 2026", file Public_Disclosure_on_LCR_30_09_2026.pdf. That file was not opened, so its contents are not described. No item on the page is dated 1 or 2 December. This is a comparison of the two saved pages, not a count of every name, and not a claim that nothing else was filed. The NCD Tranche I dates, the two ratings and the 21 October 2026 corrigendum are unchanged.
 
 Distinct companies, again: that page belongs to **Muthoot Fincorp, the unlisted gold-loan NBFC** — the subject of this brief. Muthoot Finance and Muthoot Microfin are separate listed companies with their own filings and their own Tuesday closes, cited here only as peer and group company.
 
-Possible impact on Muthoot Fincorp: the phrasing is "not checked", never "nothing was filed", because part of the announcements list loads by script and the page was not reached at all today.
+Possible impact on Muthoot Fincorp: no new dated filing is seen on this read. Part of the announcements list loads by script, so the page is not treated as a full list.
 
-Sources: [Muthoot Fincorp investor page — not reached, 2 Dec](https://www.muthootfincorp.com/investors)
+Sources: [Muthoot Fincorp investor page, read 2 Dec 10:44 IST through the phone exit](https://www.muthootfincorp.com/investors)
 
 ### A group item carried live: Muthoot Microfin's ballot on transacting with its holding company runs to 13 December
 
@@ -92,10 +88,14 @@ Sources: [RBI press releases](https://www.rbi.org.in/Scripts/BS_PressReleaseDisp
 |---|---|---|---|---|---|
 | IBJA 999 (24K) ₹/g | 12,527.1 | 12,513.1 (30 Nov PM) | +14.0 (+0.11% PM-to-PM) | 1 Dec 2026, PM session, IST | [IBJA](https://ibjarates.com/) |
 | IBJA 916 (22K) ₹/g | 11,474.8 | 11,462.0 (30 Nov PM) | +12.8 (+0.11% PM-to-PM) | 1 Dec 2026, PM session, IST | [IBJA](https://ibjarates.com/) |
+| AGLOC max LTV 85% ₹/g | 9,753 | 9,742 (1 Dec block) | +11 | 2 Dec 2026 block, read 10:44 IST | [AGLOC](https://www.agloc.org/) |
+| AGLOC max LTV 80% ₹/g | 9,179 | 9,169 (1 Dec block) | +10 | 2 Dec 2026 block, read 10:44 IST | [AGLOC](https://www.agloc.org/) |
+| AGLOC max LTV 75% ₹/g | 8,606 | 8,596 (1 Dec block) | +10 | 2 Dec 2026 block, read 10:44 IST | [AGLOC](https://www.agloc.org/) |
+| AGLOC jewellery reference ₹/g | 11,474 | 11,462 (1 Dec block) | +12 | 2 Dec 2026 block, read 10:44 IST | [AGLOC](https://www.agloc.org/) |
 
-**No AGLOC row appears in this table.** The page was not reached today; yesterday's block was a one-day row on the page's own dating and lapsed with 1 December; and per the run rule nothing from it is carried forward. **No ceiling for 2 December is asserted, and no lender's loan-to-value ratio is computed from the bands or from any other figure.** No Comex or MCX figure is in today's pack, so no international row appears either. The IBJA rows are the **1 December PM session**, the latest printed benchmark; the first table on IBJA's page is AM, and the PM rows are the ones used.
+The AGLOC rows are today's block, dated 02/12/2026–02/12/2026 on the page's own table. The changes are arithmetic on that row and yesterday's. They are permitted ceilings, not any lender's loan-to-value ratio. The reference, ₹11,474, is not IBJA's Tuesday PM 916 print divided by 10, which is ₹11,474.8. No Comex or MCX figure is in today's pack, so no international row appears. The IBJA rows are the **1 December PM session**.
 
-Sources: [IBJA](https://ibjarates.com/) · [AGLOC — not reached, 2 Dec](https://www.agloc.org/)
+Sources: [IBJA](https://ibjarates.com/) · [AGLOC, read 2 Dec 10:44 IST](https://www.agloc.org/)
 
 ## 🔢 Key numbers
 
@@ -120,14 +120,14 @@ Sources: [NSE index closes, 1 Dec](https://nsearchives.nseindia.com/content/indi
 
 ## What was checked
 
-This edition was written from the 2 December pack. The regulator front pages were read directly at 05:55–06:10 IST on this host; the 1 December RBI heading, the four-entry 30 November notifications block, SEBI's 1 December MII item and IBBI's 27 November footer all match the pack, and every regulator item above is read from its title only. The phone route was attempted and failed — offline from the first poll at 05:46 IST through the 07:20 IST cutoff — so AGLOC and the Muthoot Fincorp investor page were not fetched and no snapshot of either exists for today; the route was then stopped and port 5040 confirmed closed at 07:23 IST, no listener and no tailscaled process. IBJA and the two NSE files were read directly, each carrying its own 01-12-2026 date column, and the closes above match them; the previous-close basis is Monday's closes as carried in Tuesday's filed edition, the bhavcopy's own previous-close column matches the five peer figures, and the index file's VIX change print differs by a paisa, as stated in Key numbers. No rupee, Brent, Comex, MCX, FII/DII, Sensex or news-wire figure is in the pack; those rows are omitted, not estimated. No loan-to-value number for any company is computed anywhere in this edition, and no AGLOC ceiling figure is carried or asserted for today.
+This edition was written from the 2 December pack. The regulator front pages were read directly at 05:55–06:10 IST on this host; the 1 December RBI heading, the four-entry 30 November notifications block, SEBI's 1 December MII item and IBBI's 27 November footer all match the pack, and every regulator item above is read from its title only. The morning phone link was down; both pages were read again at 10:44 IST through the phone exit, HTTP 200, and the link was then closed. AGLOC's 2 December block and the investor-page comparison above are from that read. IBJA and the two NSE files were read directly, each carrying its own 01-12-2026 date column, and the closes above match them; the previous-close basis is Monday's closes as carried in Tuesday's filed edition, the bhavcopy's own previous-close column matches the five peer figures, and the index file's VIX change print differs by a paisa, as stated in Key numbers. No rupee, Brent, Comex, MCX, FII/DII, Sensex or news-wire figure is in the pack; those rows are omitted, not estimated. No loan-to-value number for any company is computed anywhere in this edition. The AGLOC figures are the permitted ceilings from the 10:44 IST read.
 
-Sources: [IBJA](https://ibjarates.com/) · [AGLOC — not reached, 2 Dec](https://www.agloc.org/) · [Muthoot Fincorp investor page — not reached, 2 Dec](https://www.muthootfincorp.com/investors) · [NSE index closes, 1 Dec](https://nsearchives.nseindia.com/content/indices/ind_close_all_01122026.csv) · [NSE bhavcopy, 1 Dec](https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_01122026.csv) · [RBI press releases](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx) · [RBI notifications](https://www.rbi.org.in/Scripts/NotificationUser.aspx) · [SEBI circulars listing](https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0) · [IBBI](https://www.ibbi.gov.in/)
+Sources: [IBJA](https://ibjarates.com/) · [AGLOC, read 2 Dec 10:44 IST](https://www.agloc.org/) · [Muthoot Fincorp investor page, read 2 Dec 10:44 IST](https://www.muthootfincorp.com/investors) · [NSE index closes, 1 Dec](https://nsearchives.nseindia.com/content/indices/ind_close_all_01122026.csv) · [NSE bhavcopy, 1 Dec](https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_01122026.csv) · [RBI press releases](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx) · [RBI notifications](https://www.rbi.org.in/Scripts/NotificationUser.aspx) · [SEBI circulars listing](https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0) · [IBBI](https://www.ibbi.gov.in/)
 
 ## Bottom line
 
 - Tuesday: the Nifty fell 0.98%; the gold financiers were mixed, not sold.
 - IBJA's Tuesday PM print: 999 at ₹1,25,271, up 0.11% PM-to-PM.
-- AGLOC and the investor page are not checked today; no ceiling figure is carried or guessed.
+- AGLOC's 2 December block is ₹9,753 at 85%, up ₹11. The investor page shows no new dated item.
 - The RBI's newest heading is ten 1 December titles; no NBFC item among them.
 - The MPC meets through 4 December — carried; the decision is due Thursday.

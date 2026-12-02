@@ -1,8 +1,8 @@
 # 📋 NBFC Regulatory Daily Report — Wednesday, December 2, 2026
 
-**A ten-item 1 December RBI block; no NBFC rule, and the ceiling page unread**
+**A ten-item 1 December RBI block; ceiling ₹9,753, up ₹11**
 
-Wednesday edition for 2 December 2026 (IST), covering Tuesday 1 December to Wednesday morning; regulator front pages read directly at 05:55–06:10 IST. **No RBI, SEBI or IBBI instrument is dated 2 December 2026.** The RBI's press-release listing moved overnight to a 1 December heading — ten items, none an NBFC circular — while its notifications list is unchanged, newest block still 30 November, four entries. SEBI has one 1 December item, a technology-governance circular for subsidiaries of market infrastructure institutions. The phone route failed this morning, so **AGLOC is not checked today: no ceiling figure for 2 December is carried, asserted or guessed.** The gold-loan bands stand unchanged, and the MPC meets from today through 4 December.
+Wednesday edition for 2 December 2026 (IST), covering Tuesday 1 December to Wednesday morning; regulator front pages read directly at 05:55–06:10 IST. **No RBI, SEBI or IBBI instrument is dated 2 December 2026.** The RBI's press-release listing moved overnight to a 1 December heading — ten items, none an NBFC circular — while its notifications list is unchanged, newest block still 30 November, four entries. SEBI has one 1 December item, a technology-governance circular for subsidiaries of market infrastructure institutions. **AGLOC's 2 December block, read at 10:44 IST, is ₹9,753 a gram at 85%, up ₹11.** The gold-loan bands stand unchanged, and the MPC meets from today through 4 December.
 
 ---
 
@@ -34,21 +34,21 @@ IBBI's home page footer now reads **"Last updated on: 27 Nov 2026"**, moved from
 
 Sources: [IBBI](https://www.ibbi.gov.in/)
 
-## 📖 The standing rulebook: the bands, unchanged; the published ceiling, unknown today
+## 📖 The standing rulebook: the bands, unchanged; the 2 December ceiling is ₹9,753
 
 The gold-loan LTV bands are the standing ones, in force since 1 April 2026: **85% for consumption loans up to ₹2.5 lakh, 80% above ₹2.5 lakh and up to ₹5 lakh, and 75% above ₹5 lakh, maintained through the loan's tenure and not only at sanction — with a breach treated as default even where no payment has been missed.** **No item dated 26 November–2 December is titled as touching these bands; none is assessed beyond its title.**
 
-The published ceiling is a different matter, and today it is an absence. **AGLOC was not reached: the phone route was offline from 05:46 IST through the 07:20 IST cutoff, no snapshot exists for today, and per the run rule nothing from yesterday's read is carried forward.** Yesterday's block was a one-day row on the page's own dating, so it lapsed with 1 December. **No ceiling figure for 2 December appears in this report; no lender's loan-to-value ratio is computed from the bands or from any AGLOC figure, and none is guessed.** The route is now shut: no listener on port 5040, no tailscaled process, re-checked 07:23 IST.
+The published ceiling was read through the phone route at 10:44 IST. The banner, verbatim: **"Maximum Loan To Value permissible for 2 nd Dec 2026" — 85%: Rs. 9753 / gm; 80%: Rs. 9179 / gm; 75%: Rs. 8606 / gm; on gold jewellery price of Rs 11474 /-.** The historic row is dated 02/12/2026–02/12/2026. Against yesterday's row — ₹9,742 / ₹9,169 / ₹8,596 on ₹11,462 — the change is **+₹11, +₹10, +₹10, reference +₹12.** These are permitted ceilings, not any lender's loan-to-value ratio, and none is computed.
 
 One representation sits beside the bands, carried, not a rule: ET reported on 26 November that lenders informed the RBI they lowered the LTV on fresh loans to an average of 60–65% from about 75%. Writing below the bands is prudential discretion; ET writes "Muthoot" without saying which entity, and Muthoot Fincorp is not named.
 
-Possible impact on Muthoot Fincorp: the bands govern the ceiling the company lends under; the published rupee ceiling for today is not known to this desk, and nothing about its own book is inferred.
+Possible impact on Muthoot Fincorp: the bands govern the ceiling the company lends under — **₹9,753 a gram at 85% today, ₹11 above yesterday.** Nothing about its own book is inferred.
 
-Sources: [AGLOC — not reached, 2 Dec](https://www.agloc.org/) · [Economic Times, 26 Nov — carried](https://economictimes.indiatimes.com/industry/banking/finance/banking/gold-crash-triggers-auction-notices-as-ltv-breaches-hit-lenders/articleshow/136172114.cms)
+Sources: [AGLOC, banner for 2 Dec 2026, read 10:44 IST through the phone exit](https://www.agloc.org/) · [Economic Times, 26 Nov — carried](https://economictimes.indiatimes.com/industry/banking/finance/banking/gold-crash-triggers-auction-notices-as-ltv-breaches-hit-lenders/articleshow/136172114.cms)
 
 ## What was checked
 
-Read directly at 05:55–06:10 IST on 2 December: the RBI press-release listing (newest heading Dec 01, ten entries), the notifications listing (newest Nov 30, four entries, titles only), SEBI's listing and IBBI's homepage. The phone route was attempted and failed; AGLOC and the Muthoot Fincorp investor page were not fetched and no snapshot of either exists; the route was stopped, port 5040 confirmed closed at 07:23 IST. No circular or release body was opened; no scope beyond a title is asserted, and nothing above is an assessment of whether an item applies to Muthoot Fincorp. No loan-to-value figure for any company is estimated anywhere in this report.
+Read directly at 05:55–06:10 IST on 2 December: the RBI press-release listing (newest heading Dec 01, ten entries), the notifications listing (newest Nov 30, four entries, titles only), SEBI's listing and IBBI's homepage. AGLOC and the Muthoot Fincorp investor page were read through the phone route at 10:44 IST, HTTP 200; the investor page shows no new dated item since yesterday's saved page, and the liquidity-risk file was not opened. The link was then closed. No circular or release body was opened; no scope beyond a title is asserted, and nothing above is an assessment of whether an item applies to Muthoot Fincorp. No loan-to-value figure for any company is estimated anywhere in this report.
 
 Sources: [RBI press releases](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx) · [RBI notifications](https://www.rbi.org.in/Scripts/NotificationUser.aspx) · [SEBI circulars listing](https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0) · [IBBI](https://www.ibbi.gov.in/)
 
@@ -87,6 +87,6 @@ Carried from Tuesday's filed note; the two 1 December effective dates are now li
 
 - No RBI, SEBI or IBBI instrument is dated 2 December; the RBI's newest is a ten-item 1 December heading, titles only.
 - The bands — 85/80/75 since 1 April 2026 — stand unchanged.
-- AGLOC is not checked today; no ceiling figure for 2 December is carried, asserted or guessed.
+- AGLOC's 2 December ceiling is ₹9,753 at 85%, up ₹11 from yesterday's block.
 - The CRR and FPI-KYC changes took effect 1 December; the MPC meets through the 4th.
 - The operative NBFC item remains the 23 November securitisation amendment, effective 1 April 2027.
